@@ -1,12 +1,12 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 
-// Navbar — does not redirect after logout, it simply calls the AuthContext logout
-// and closes the menu. If you want post-logout navigation, add it where you call
-// this component (or modify handleLogout to call navigate('/login')).
+
+import { useNavigate } from "react-router-dom";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
@@ -23,11 +23,12 @@ export default function Navbar() {
 
   const handleLogout = async () => {
     try {
-      await logout(); // AuthContext handles API call + clearing user
+      await logout();
     } catch (err) {
       console.warn("Logout failed:", err);
     } finally {
       setOpen(false);
+      navigate('/');
     }
   };
 

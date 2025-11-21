@@ -27,24 +27,19 @@ export default function Login() {
     setServerError("");
     setLoading(true);
     try {
-      // server should respond with cookie (httpOnly) for session/JWT
       await API.post("/api/auth/login", { email: data.email, password: data.password });
 
-      // Immediately refresh auth context so user is available without a page reload
       if (typeof refreshUser === "function") {
         try {
           await refreshUser();
         } catch (refreshErr) {
-          // If refresh fails, fallback to reload (ensures cookie is picked up)
           console.warn("refreshUser failed after login:", refreshErr);
           window.location.reload();
         }
       } else {
-        // If refreshUser isn't exposed, reload page to pick up session cookie
         window.location.reload();
       }
 
-      // navigate to profile after refresh (if refreshUser uses navigation-safe approach)
       navigate("/profile");
     } catch (err) {
       const msg = err?.response?.data?.message || err.message || "Login failed";
@@ -103,14 +98,12 @@ export default function Login() {
               </button>
             </div>
 
-            {/* SERVER ERROR placed under PASSWORD (announced to screen readers) */}
             {serverError && (
               <div role="alert" aria-live="assertive" className="text-sm text-red-600 px-1">
                 {serverError}
               </div>
             )}
 
-            {/* small row: remember + forgot */}
             <div className="flex items-center justify-between text-sm">
               <label className="inline-flex items-center gap-2 text-gray-600">
                 <input {...register("remember")} type="checkbox" className="w-4 h-4" />
@@ -130,7 +123,6 @@ export default function Login() {
               {loading ? "Signing in…" : "Sign In"}
             </button>
 
-            {/* OR divider */}
             <div className="flex items-center gap-4">
               <hr className="flex-1 border-t border-gray-300" />
               <span className="text-sm text-gray-400">or</span>

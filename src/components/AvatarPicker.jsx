@@ -1,6 +1,5 @@
-// src/components/AvatarPicker.jsx
 import React, { useState, useEffect } from "react";
-import { API } from "../api"; // use shared API instance
+import { API } from "../api"; 
 
 const PRESET = [
   "boy.png","gamer.png","girl.png","man1.png","man.png",

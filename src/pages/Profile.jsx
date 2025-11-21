@@ -1,9 +1,7 @@
-// src/pages/Profile.jsx
 import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
-import { API } from "../api"; // <-- use shared API instance
+import { API } from "../api"; 
 
-// helper for ISO → DD MM YYYY
 const formatISODate = (iso) => {
   if (!iso) return { day: "", month: "", year: "" };
   const d = new Date(iso);
@@ -22,7 +20,6 @@ export default function Profile() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState(null);
 
-  // form state (includes stylePreference)
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -37,7 +34,6 @@ export default function Profile() {
     _pickerOpen: false,
   });
 
-  // avatar list
   const avatarOptions = [
     "boy.png",
     "gamer.png",
@@ -71,7 +67,6 @@ export default function Profile() {
     }
   }, [user]);
 
-  // ⭐ NEW CLEAN LOADER ⭐
   if (loadingUser)
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
@@ -97,7 +92,6 @@ export default function Profile() {
     ? `/avatars/${form.avatarId}`
     : "";
 
-  // generic onChange
   const onChange = (key) => (e) => {
     const val = e.target.value;
     if (["dobDay", "dobMonth"].includes(key)) {
@@ -143,7 +137,6 @@ export default function Profile() {
         payload.avatar = form.avatar;
       }
 
-      // use shared API instance (ensures baseURL + withCredentials are consistent)
       await API.put("/api/user/me", payload);
 
       if (refreshUser) await refreshUser();
@@ -226,7 +219,6 @@ export default function Profile() {
 
             {/* Gender & DOB */}
             <div className="col-span-2 grid grid-cols-2 items-center gap-6 mt-2">
-              {/* Gender (stylePreference actually) */}
               <div>
                 <label className="text-sm text-gray-700">Gender</label>
                 <div className="flex gap-6 mt-2 items-center text-sm text-gray-600">

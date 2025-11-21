@@ -1,11 +1,10 @@
-// src/pages/Register.jsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from "yup";
 import hero from "../assets/rightimg.svg";
-import { API } from "../api"; // <-- use the shared API instance
+import { API } from "../api"; 
 
 /* Validation */
 const schema = yup.object({
@@ -16,7 +15,6 @@ const schema = yup.object({
   agree: yup.boolean().oneOf([true], "You must accept terms")
 }).required();
 
-/* ---------------- PASSWORD RULE POPUP (absolute, animated) ---------------- */
 function PasswordRules({ value }) {
   const rules = [
     { label: "At least 6 characters", valid: value.length >= 6 },
@@ -57,7 +55,6 @@ function PasswordRules({ value }) {
   );
 }
 
-/* ---------------- REGISTER PAGE ---------------- */
 export default function Register() {
   const navigate = useNavigate();
   const [serverError, setServerError] = useState("");
@@ -85,7 +82,6 @@ export default function Register() {
     setLoading(true);
 
     try {
-      // use shared API instance (ensures baseURL + withCredentials are consistent)
       await API.post("/api/auth/register", {
         name: data.name,
         email: data.email,
@@ -111,7 +107,6 @@ export default function Register() {
 
       <div className="flex justify-center items-center gap-20 mt-8">
 
-        {/* -------- LEFT FORM -------- */}
         <div className="relative z-10 w-[400px] px-6 py-6">
           <h1 className="text-2xl font-extrabold text-gray-900 text-center">
             Set up Your Cerope Account
@@ -119,7 +114,6 @@ export default function Register() {
 
           <form className="space-y-3" onSubmit={onFormSubmit} noValidate>
 
-            {/* SERVER ERROR FIXED HEIGHT */}
             <div className="h-5">
               {serverError ? (
                 <p className="text-sm text-red-600">{serverError}</p>
@@ -174,13 +168,11 @@ export default function Register() {
                 {showPassword ? "👁️" : "👁️‍🗨️"}
               </button>
 
-              {/* Password Rules (absolute popup) */}
               <PasswordRules value={passwordValue} />
 
               <div className="h-5 text-sm text-red-500">{errors.password?.message ?? "\u00A0"}</div>
             </div>
 
-            {/* CONFIRM PASSWORD */}
             <div className="relative">
               <input
                 {...register("confirm")}
@@ -191,7 +183,6 @@ export default function Register() {
                 }`}
               />
 
-              {/* Eye */}
               <button
                 type="button"
                 onClick={() => setShowConfirm(!showConfirm)}
@@ -239,7 +230,6 @@ export default function Register() {
           </form>
         </div>
 
-        {/* -------- RIGHT IMAGE -------- */}
         <div className="rounded-2xl overflow-hidden shadow-2xl" style={{ width: 420 }}>
           <img src={hero} alt="hero" className="w-full h-full object-cover rounded-2xl" />
         </div>
